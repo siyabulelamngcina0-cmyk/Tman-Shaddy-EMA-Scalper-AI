@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMAN.SHADDY EMA SCALPER AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:#eef2ff;font-family:Arial,sans-serif}
+header{padding:22px;background:linear-gradient(120deg,#101d43,#402078)}
+h1{font-size:21px;margin:0;color:#bba6ff}
+header p{color:#b6c5e8;font-size:12px}
+main{padding:16px;max-width:850px;margin:auto}
+.card{background:#111a30;border:1px solid #29345b;border-radius:14px;padding:17px;margin-bottom:14px}
+h2{font-size:15px;color:#a994ff;margin-top:0}
+.status{color:#ffc66d;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric{background:#1a2542;padding:13px;border-radius:10px}
+.metric small{color:#9eafd1}
+.metric strong{display:block;margin-top:8px;font-size:19px}
+label{display:block;color:#b9c7e5;font-size:13px;margin:12px 0 5px}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #34446e;background:#0b1429;color:white}
+button{padding:13px;border:0;border-radius:9px;background:linear-gradient(90deg,#526cff,#913cf0);color:white;font-weight:bold;width:100%;margin-top:14px}
+.note{font-size:12px;color:#9eafd1;line-height:1.6}
+footer{text-align:center;color:#7181a5;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>TMAN.SHADDY</h1>
+<p>EMA SCALPER AI · TRADING COMMAND CENTER</p>
+</header>
+<main>
+<div class="card">
+<h2>ROBOT STATUS</h2>
+<p class="status">● NOT CONNECTED — DEMO DASHBOARD</p>
+<p class="note">Your MT5 trading engine has not been connected yet. No trades are being executed.</p>
+</div>
+
+<div class="grid">
+<div class="metric"><small>Trading Strategy</small><strong>EMA</strong></div>
+<div class="metric"><small>Timeframe</small><strong>M1</strong></div>
+<div class="metric"><small>Risk Per Trade</small><strong>0.5%</strong></div>
+<div class="metric"><small>Max Trades</small><strong>2</strong></div>
+</div>
+
+<div class="card">
+<h2>TRADING CONFIGURATION</h2>
+<label>Broker</label>
+<select id="broker"><option>RCG Markets</option></select>
+<label>Account Mode</label>
+<select id="account"><option>Demo</option><option>Real</option></select>
+<label>Markets</label>
+<select id="markets"><option>Forex and Indices</option></select>
+<label>Risk per trade (%)</label>
+<input id="risk" type="number" value="0.5" min="0.1" max="0.5" step="0.1">
+<label>Maximum simultaneous trades</label>
+<select id="maxtrades"><option>2</option><option>1</option></select>
+<button onclick="saveSettings()">SAVE SETTINGS</button>
+<p id="message" class="note">Settings are local dashboard preferences, not yet sent to MT5.</p>
+</div>
+
+<div class="card">
+<h2>MARKET WATCH</h2>
+<div class="grid">
+<div class="metric">EURUSD<strong>Waiting</strong></div>
+<div class="metric">GBPUSD<strong>Waiting</strong></div>
+<div class="metric">NAS100<strong>Waiting</strong></div>
+<div class="metric">US30<strong>Waiting</strong></div>
+</div>
+</div>
+
+<div class="card">
+<h2>TRADE HISTORY</h2>
+<p class="note">No live trading history available. Connect the MT5 engine to display actual trades.</p>
+</div>
+
+<div class="card">
+<h2>CONNECTION</h2>
+<p class="status">MT5: Disconnected</p>
+<p class="status">RCG Markets: Not connected</p>
+<p class="status">AI Execution: Not enabled</p>
+</div>
+</main>
+<footer>TMAN.SHADDY EMA SCALPER AI · VERSION 1.0</footer>
+<script>
+function saveSettings(){
+const settings={
+broker:document.getElementById('broker').value,
+account:document.getElementById('account').value,
+markets:document.getElementById('markets').value,
+risk:document.getElementById('risk').value,
+maxTrades:document.getElementById('maxtrades').value
+};
+localStorage.setItem('tmanSettings',JSON.stringify(settings));
+document.getElementById('message').textContent='Settings saved on this device. MT5 connection is still required.';
+}
+</script>
+</body>
+</html>
